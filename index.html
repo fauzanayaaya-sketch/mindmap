@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindmap Progress Project WebGIS Evakuasi Longsor</title>
+    <style>
+      :root {
+        --primary: #006b68;
+        --primary-dark: #004f4c;
+        --accent: #f28c28;
+        --bg: #f5f8f8;
+        --card: #ffffff;
+        --soft: #dceeee;
+        --text: #163737;
+        --muted: #5f7777;
+        --line: #9bcaca;
+        --shadow: 0 12px 30px rgba(0, 70, 70, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #f8fbfb 0%, #eef7f6 100%);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 28px;
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 34px;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 34px solid rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        right: -90px;
+        top: -100px;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        letter-spacing: 0.4px;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: clamp(26px, 4vw, 44px);
+        line-height: 1.15;
+        max-width: 920px;
+        margin-bottom: 12px;
+      }
+
+      .hero p {
+        max-width: 860px;
+        color: #e8ffff;
+        font-size: 16px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 22px 0;
+      }
+
+      .info-card {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        border-left: 6px solid var(--accent);
+      }
+
+      .info-card small {
+        color: var(--muted);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .info-card strong {
+        color: var(--primary-dark);
+        font-size: 17px;
+      }
+
+      .section-title {
+        margin: 34px 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--primary-dark);
+      }
+
+      .section-title span {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 7px rgba(242, 140, 40, 0.14);
+      }
+
+      .mindmap-wrapper {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+        overflow-x: auto;
+      }
+
+      .mindmap {
+        display: grid;
+        grid-template-columns: 290px 1fr;
+        gap: 26px;
+        min-width: 950px;
+        align-items: start;
+      }
+
+      .central-node {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        padding: 28px 22px;
+        border-radius: 26px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 20px;
+      }
+
+      .central-node h2 {
+        font-size: 23px;
+        line-height: 1.25;
+        margin-bottom: 12px;
+      }
+
+      .central-node p {
+        font-size: 14px;
+        color: #d9ffff;
+      }
+
+      .branches {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(280px, 1fr));
+        gap: 18px;
+      }
+
+      .branch {
+        background: #f9fdfd;
+        border: 1px solid var(--soft);
+        border-radius: 20px;
+        padding: 18px;
+        position: relative;
+      }
+
+      .branch::before {
+        content: "";
+        position: absolute;
+        width: 22px;
+        height: 3px;
+        background: var(--line);
+        left: -22px;
+        top: 32px;
+      }
+
+      .branch h3 {
+        color: var(--primary-dark);
+        font-size: 18px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .number {
+        background: var(--accent);
+        color: white;
+        min-width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      li {
+        margin: 7px 0;
+        color: #244f4f;
+      }
+
+      .progress-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .progress-card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        border-top: 6px solid var(--primary);
+      }
+
+      .progress-card h3 {
+        color: var(--primary-dark);
+        margin-bottom: 10px;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      .done {
+        background: #dff5e6;
+        color: #1c7a3d;
+      }
+
+      .process {
+        background: #fff1dc;
+        color: #a75b00;
+      }
+
+      .next {
+        background: #e5edff;
+        color: #244f9e;
+      }
+
+      .timeline {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px;
+      }
+
+      th,
+      td {
+        padding: 14px;
+        border-bottom: 1px solid #dceeee;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--primary);
+        color: white;
+      }
+
+      tr:nth-child(even) td {
+        background: #f6fbfb;
+      }
+
+      .check {
+        color: var(--primary);
+        font-weight: bold;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .output-box {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+
+      .output-item {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 18px;
+        border-left: 6px solid var(--primary);
+        box-shadow: var(--shadow);
+      }
+
+      .output-item h3 {
+        color: var(--primary-dark);
+        margin-bottom: 8px;
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 26px 0 0;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          padding: 16px;
+        }
+
+        .info-grid,
+        .progress-grid,
+        .output-box {
+          grid-template-columns: 1fr;
+        }
+
+        .mindmap {
+          grid-template-columns: 1fr;
+          min-width: 760px;
+        }
+
+        .central-node {
+          position: static;
+        }
+
+        .branch::before {
+          display: none;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+
+        .hero,
+        .info-card,
+        .mindmap-wrapper,
+        .progress-card,
+        .timeline,
+        .output-item {
+          box-shadow: none;
+        }
+
+        .page {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="badge">Laporan Progres Project WebGIS</div>
+        <h1>
+          Mindmap Pengerjaan Project Jalur Evakuasi dan Titik Kumpul Bencana
+          Tanah Longsor
+        </h1>
+        <p>
+          Project ini berfokus pada analisis dan optimalisasi jalur evakuasi
+          serta titik kumpul bencana tanah longsor berbasis geodesign pada
+          koridor Kapanewon Girimulyo – Samigaluh – Kalibawang, Kabupaten Kulon
+          Progo, DIY.
+        </p>
+      </section>
+
+      <section class="info-grid">
+        <div class="info-card">
+          <small>Tema</small>
+          <strong>Mitigasi Bencana Longsor</strong>
+        </div>
+        <div class="info-card">
+          <small>Wilayah Studi</small>
+          <strong>Girimulyo – Samigaluh – Kalibawang</strong>
+        </div>
+        <div class="info-card">
+          <small>Pendekatan</small>
+          <strong>Geodesign dan Analisis Spasial</strong>
+        </div>
+        <div class="info-card">
+          <small>Output Akhir</small>
+          <strong>Peta dan WebGIS Interaktif</strong>
+        </div>
+      </section>
+
+      <h2 class="section-title"><span></span>Mindmap Pengerjaan Project</h2>
+      <section class="mindmap-wrapper">
+        <div class="mindmap">
+          <div class="central-node">
+            <h2>Project WebGIS Evakuasi Longsor</h2>
+            <p>Data → Analisis Spasial → Database → WebGIS → Laporan Progres</p>
+          </div>
+
+          <div class="branches">
+            <article class="branch">
+              <h3><span class="number">1</span>Perencanaan Awal</h3>
+              <ul>
+                <li>Menentukan tema project.</li>
+                <li>Menentukan wilayah studi.</li>
+                <li>Merumuskan tujuan umum dan tujuan khusus.</li>
+                <li>Membagi peran anggota kelompok.</li>
+              </ul>
+            </article>
+
+            <article class="branch">
+              <h3><span class="number">2</span>Pengumpulan Data</h3>
+              <ul>
+                <li>DEMNAS untuk data topografi.</li>
+                <li>Batas administrasi dan RBI.</li>
+                <li>Permukiman, bangunan, dan fasilitas umum.</li>
+                <li>Jaringan jalan.</li>
+                <li>Data kejadian tanah longsor.</li>
+              </ul>
+            </article>
+
+            <article class="branch">
+              <h3><span class="number">3</span>Preprocessing Data</h3>
+              <ul>
+                <li>Menyamakan sistem koordinat.</li>
+                <li>Melakukan clipping wilayah studi.</li>
+                <li>Membersihkan atribut data.</li>
+                <li>Menyiapkan basis data spasial siap olah.</li>
+              </ul>
+            </article>
+
+            <article class="branch">
+              <h3><span class="number">4</span>Analisis Kerawanan</h3>
+              <ul>
+                <li>Mengolah parameter kemiringan lereng.</li>
+                <li>Mengolah curah hujan.</li>
+                <li>Mengolah tutupan/penggunaan lahan.</li>
+                <li>Reklasifikasi, pembobotan, dan overlay.</li>
+              </ul>
+            </article>
+
+            <article class="branch">
+              <h3><span class="number">5</span>Elemen Terdampak</h3>
+              <ul>
+                <li>Overlay zona rawan dengan permukiman.</li>
+                <li>Overlay zona rawan dengan fasilitas umum.</li>
+                <li>Overlay zona rawan dengan jaringan jalan.</li>
+                <li>Menentukan area prioritas.</li>
+              </ul>
+            </article>
+
+            <article class="branch">
+              <h3><span class="number">6</span>Titik Kumpul</h3>
+              <ul>
+                <li>Menyeleksi fasilitas umum sebagai kandidat.</li>
+                <li>Memilih lokasi yang relatif aman.</li>
+                <li>Mempertimbangkan aksesibilitas.</li>
+                <li>Menentukan titik kumpul terpilih.</li>
+              </ul>
+            </article>
+
+            <article class="branch">
+              <h3><span class="number">7</span>Jalur Evakuasi</h3>
+              <ul>
+                <li>Menentukan titik asal dari area terdampak.</li>
+                <li>Menentukan titik tujuan ke titik kumpul.</li>
+                <li>Menganalisis jaringan jalan.</li>
+                <li>Menghasilkan jalur utama dan alternatif.</li>
+              </ul>
+            </article>
+
+            <article class="branch">
+              <h3><span class="number">8</span>WebGIS Interaktif</h3>
+              <ul>
+                <li>Menyusun struktur file HTML, CSS, dan JavaScript.</li>
+                <li>Menambahkan layer GeoJSON.</li>
+                <li>Membuat legenda, popup, dan panel layer.</li>
+                <li>Menampilkan hasil analisis secara interaktif.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="section-title"><span></span>Status Progres Pengerjaan</h2>
+      <section class="progress-grid">
+        <article class="progress-card">
+          <h3>Sudah Dikerjakan</h3>
+          <ul>
+            <li>Penentuan tema dan wilayah studi.</li>
+            <li>Perumusan latar belakang dan tujuan.</li>
+            <li>Identifikasi kebutuhan data.</li>
+            <li>Rancangan alur kerja project.</li>
+          </ul>
+          <span class="status done">SELESAI</span>
+        </article>
+
+        <article class="progress-card">
+          <h3>Sedang Dikerjakan</h3>
+          <ul>
+            <li>Pengumpulan dan standardisasi data spasial.</li>
+            <li>Penyusunan database awal.</li>
+            <li>Persiapan layer untuk WebGIS.</li>
+            <li>Pemodelan kerawanan longsor.</li>
+          </ul>
+          <span class="status process">PROSES</span>
+        </article>
+
+        <article class="progress-card">
+          <h3>Rencana Berikutnya</h3>
+          <ul>
+            <li>Analisis elemen terdampak.</li>
+            <li>Seleksi titik kumpul.</li>
+            <li>Analisis jalur evakuasi.</li>
+            <li>Integrasi hasil ke WebGIS.</li>
+          </ul>
+          <span class="status next">LANJUTAN</span>
+        </article>
+      </section>
+
+      <h2 class="section-title"><span></span>Timeline Pengerjaan</h2>
+      <section class="timeline">
+        <table>
+          <thead>
+            <tr>
+              <th>Tahap Kegiatan</th>
+              <th>Minggu 1</th>
+              <th>Minggu 2</th>
+              <th>Minggu 3</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Studi literatur dan perumusan konsep</td>
+              <td class="check">✓</td>
+              <td></td>
+              <td></td>
+              <td>Dasar teori, urgensi, dan konsep geodesign.</td>
+            </tr>
+            <tr>
+              <td>Pengumpulan dan standardisasi data</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td></td>
+              <td>
+                Data DEMNAS, administrasi, jalan, fasilitas umum, dan kejadian
+                longsor.
+              </td>
+            </tr>
+            <tr>
+              <td>Pemodelan kerawanan longsor</td>
+              <td></td>
+              <td class="check">✓</td>
+              <td></td>
+              <td>Reklasifikasi, pembobotan, dan overlay parameter.</td>
+            </tr>
+            <tr>
+              <td>Identifikasi elemen terdampak</td>
+              <td></td>
+              <td class="check">✓</td>
+              <td></td>
+              <td>
+                Overlay zona rawan dengan permukiman, fasilitas umum, dan jalan.
+              </td>
+            </tr>
+            <tr>
+              <td>Seleksi titik kumpul dan jalur evakuasi</td>
+              <td></td>
+              <td class="check">✓</td>
+              <td></td>
+              <td>Analisis kandidat lokasi aman dan rute evakuasi.</td>
+            </tr>
+            <tr>
+              <td>Perancangan database dan interface</td>
+              <td></td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td>
+                Struktur layer, atribut, popup, legenda, dan tampilan WebGIS.
+              </td>
+            </tr>
+            <tr>
+              <td>Integrasi WebGIS, uji fungsi, dan finalisasi</td>
+              <td></td>
+              <td></td>
+              <td class="check">✓</td>
+              <td>
+                Upload layer, pengujian tampilan, revisi, dan finalisasi output.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2 class="section-title"><span></span>Output yang Ditargetkan</h2>
+      <section class="output-box">
+        <div class="output-item">
+          <h3>Peta Kerawanan Longsor</h3>
+          <p>
+            Menampilkan klasifikasi tingkat kerawanan sebagai dasar analisis
+            risiko.
+          </p>
+        </div>
+        <div class="output-item">
+          <h3>Peta Elemen Terdampak</h3>
+          <p>
+            Menunjukkan permukiman, fasilitas umum, dan jaringan jalan yang
+            berada pada area berisiko.
+          </p>
+        </div>
+        <div class="output-item">
+          <h3>Peta Titik Kumpul</h3>
+          <p>
+            Menampilkan lokasi evakuasi yang relatif aman, strategis, dan mudah
+            dijangkau.
+          </p>
+        </div>
+        <div class="output-item">
+          <h3>WebGIS Interaktif</h3>
+          <p>
+            Menyajikan hasil analisis dalam bentuk peta digital dengan layer,
+            legenda, popup, dan navigasi peta.
+          </p>
+        </div>
+      </section>
+
+      <p class="footer">
+        Disusun untuk laporan progres project: Analisis dan Optimalisasi Jalur
+        Evakuasi serta Titik Kumpul Bencana Tanah Longsor Berbasis Geodesign.
+      </p>
+    </main>
+  </body>
+</html>
