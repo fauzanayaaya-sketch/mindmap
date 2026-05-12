@@ -226,6 +226,66 @@
         color: #244f4f;
       }
 
+      .progress-summary {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .summary-card {
+        background: var(--card);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        border-left: 6px solid var(--primary);
+      }
+
+      .summary-card h3 {
+        color: var(--primary-dark);
+        margin-bottom: 8px;
+      }
+
+      .summary-card p {
+        color: #244f4f;
+      }
+
+      .percent-box {
+        background: linear-gradient(135deg, #fff7ec, #ffffff);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        border-left: 6px solid var(--accent);
+      }
+
+      .percent-box small {
+        color: var(--muted);
+        font-weight: bold;
+      }
+
+      .percent-number {
+        font-size: 44px;
+        font-weight: bold;
+        color: var(--primary-dark);
+        margin: 8px 0;
+      }
+
+      .bar {
+        width: 100%;
+        height: 12px;
+        background: #dceeee;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+
+      .bar-fill {
+        width: 65%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        border-radius: 999px;
+      }
+
       .progress-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -243,6 +303,14 @@
       .progress-card h3 {
         color: var(--primary-dark);
         margin-bottom: 10px;
+      }
+
+      .progress-card.process-card {
+        border-top-color: var(--accent);
+      }
+
+      .progress-card.next-card {
+        border-top-color: #385edb;
       }
 
       .status {
@@ -267,6 +335,14 @@
       .next {
         background: #e5edff;
         color: #244f9e;
+      }
+
+      .detail-progress {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        overflow-x: auto;
       }
 
       .timeline {
@@ -307,6 +383,20 @@
         text-align: center;
       }
 
+      .partial {
+        color: var(--accent);
+        font-weight: bold;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .empty {
+        color: #b2c2c2;
+        font-weight: bold;
+        font-size: 18px;
+        text-align: center;
+      }
+
       .output-box {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -327,6 +417,15 @@
         margin-bottom: 8px;
       }
 
+      .note-box {
+        background: #fff7ec;
+        border: 1px solid #ffddb0;
+        color: #6b3f00;
+        border-radius: 18px;
+        padding: 18px;
+        margin-top: 18px;
+      }
+
       .footer {
         text-align: center;
         color: var(--muted);
@@ -341,6 +440,7 @@
 
         .info-grid,
         .progress-grid,
+        .progress-summary,
         .output-box {
           grid-template-columns: 1fr;
         }
@@ -370,7 +470,10 @@
         .mindmap-wrapper,
         .progress-card,
         .timeline,
-        .output-item {
+        .output-item,
+        .summary-card,
+        .percent-box,
+        .detail-progress {
           box-shadow: none;
         }
 
@@ -508,43 +611,187 @@
         </div>
       </section>
 
-      <h2 class="section-title"><span></span>Status Progres Pengerjaan</h2>
+      <h2 class="section-title"><span></span>Status Progres Terbaru</h2>
+      <section class="progress-summary">
+        <article class="summary-card">
+          <h3>Posisi Project Saat Ini</h3>
+          <p>
+            Project telah memasuki tahap pengolahan data spasial dan penyusunan
+            komponen WebGIS. Konsep, wilayah studi, kebutuhan data, serta alur
+            kerja utama sudah terbentuk. Fokus pekerjaan saat ini adalah
+            melengkapi layer spasial, melakukan analisis kerawanan, dan
+            menyiapkan data agar dapat ditampilkan dalam WebGIS interaktif.
+          </p>
+        </article>
+
+        <article class="percent-box">
+          <small>Estimasi Capaian Keseluruhan</small>
+          <div class="percent-number">65%</div>
+          <p>
+            Progress berada pada tahap analisis spasial dan persiapan integrasi
+            WebGIS.
+          </p>
+          <div class="bar">
+            <div class="bar-fill"></div>
+          </div>
+        </article>
+      </section>
+
       <section class="progress-grid">
         <article class="progress-card">
           <h3>Sudah Dikerjakan</h3>
           <ul>
-            <li>Penentuan tema dan wilayah studi.</li>
-            <li>Perumusan latar belakang dan tujuan.</li>
-            <li>Identifikasi kebutuhan data.</li>
-            <li>Rancangan alur kerja project.</li>
+            <li>Penentuan tema mitigasi bencana tanah longsor.</li>
+            <li>
+              Penentuan wilayah studi Girimulyo, Samigaluh, dan Kalibawang.
+            </li>
+            <li>Penyusunan latar belakang, tujuan, dan konsep geodesign.</li>
+            <li>Identifikasi kebutuhan data spasial utama.</li>
+            <li>Pembuatan rancangan mindmap dan alur kerja project.</li>
+            <li>
+              Penyusunan struktur awal tampilan laporan progres berbasis HTML.
+            </li>
           </ul>
           <span class="status done">SELESAI</span>
         </article>
 
-        <article class="progress-card">
+        <article class="progress-card process-card">
           <h3>Sedang Dikerjakan</h3>
           <ul>
-            <li>Pengumpulan dan standardisasi data spasial.</li>
-            <li>Penyusunan database awal.</li>
-            <li>Persiapan layer untuk WebGIS.</li>
-            <li>Pemodelan kerawanan longsor.</li>
+            <li>
+              Pengumpulan data DEM, batas administrasi, jalan, dan fasilitas
+              umum.
+            </li>
+            <li>Standarisasi sistem koordinat dan pembersihan atribut data.</li>
+            <li>Clipping data sesuai wilayah studi.</li>
+            <li>
+              Pemodelan awal kerawanan longsor menggunakan parameter spasial.
+            </li>
+            <li>Persiapan layer GeoJSON untuk kebutuhan WebGIS.</li>
+            <li>
+              Perancangan tampilan awal peta, legenda, dan popup informasi.
+            </li>
           </ul>
           <span class="status process">PROSES</span>
         </article>
 
-        <article class="progress-card">
+        <article class="progress-card next-card">
           <h3>Rencana Berikutnya</h3>
           <ul>
-            <li>Analisis elemen terdampak.</li>
-            <li>Seleksi titik kumpul.</li>
-            <li>Analisis jalur evakuasi.</li>
-            <li>Integrasi hasil ke WebGIS.</li>
+            <li>
+              Menyelesaikan overlay zona rawan dengan permukiman dan fasilitas
+              umum.
+            </li>
+            <li>
+              Menentukan kandidat titik kumpul berdasarkan keamanan dan
+              aksesibilitas.
+            </li>
+            <li>Menganalisis jalur evakuasi utama dan alternatif.</li>
+            <li>Menghubungkan seluruh layer ke WebGIS interaktif.</li>
+            <li>Melakukan uji tampilan, uji popup, dan validasi layer.</li>
+            <li>Menyusun pembahasan akhir dan kesimpulan laporan project.</li>
           </ul>
           <span class="status next">LANJUTAN</span>
         </article>
       </section>
 
-      <h2 class="section-title"><span></span>Timeline Pengerjaan</h2>
+      <h2 class="section-title"><span></span>Rincian Progres Per Tahap</h2>
+      <section class="detail-progress">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Tahap</th>
+              <th>Progress</th>
+              <th>Status</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Perencanaan konsep project</td>
+              <td>100%</td>
+              <td><span class="status done">Selesai</span></td>
+              <td>
+                Tema, wilayah studi, tujuan, dan arah output sudah ditentukan.
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Pengumpulan data spasial</td>
+              <td>75%</td>
+              <td><span class="status process">Berjalan</span></td>
+              <td>
+                Sebagian besar data dasar sudah tersedia, tetapi masih perlu
+                pengecekan kelengkapan dan kualitas data.
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Preprocessing dan standardisasi data</td>
+              <td>70%</td>
+              <td><span class="status process">Berjalan</span></td>
+              <td>
+                Data perlu disamakan proyeksi, dipotong sesuai area studi, dan
+                dibersihkan atributnya.
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Pemodelan kerawanan longsor</td>
+              <td>60%</td>
+              <td><span class="status process">Berjalan</span></td>
+              <td>
+                Parameter utama mulai diolah melalui reklasifikasi, pembobotan,
+                dan overlay.
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Analisis elemen terdampak</td>
+              <td>45%</td>
+              <td><span class="status process">Berjalan</span></td>
+              <td>
+                Overlay dengan permukiman, fasilitas umum, dan jaringan jalan
+                masih dilanjutkan.
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Seleksi titik kumpul</td>
+              <td>35%</td>
+              <td><span class="status process">Berjalan</span></td>
+              <td>
+                Kandidat lokasi mulai dipertimbangkan berdasarkan tingkat
+                kerawanan dan aksesibilitas.
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Analisis jalur evakuasi</td>
+              <td>30%</td>
+              <td><span class="status next">Lanjutan</span></td>
+              <td>
+                Analisis rute dilakukan setelah titik asal dan titik kumpul
+                ditetapkan.
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Integrasi WebGIS</td>
+              <td>40%</td>
+              <td><span class="status process">Berjalan</span></td>
+              <td>
+                Struktur halaman sudah dibuat, berikutnya memasukkan layer,
+                legenda, popup, dan kontrol peta.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <h2 class="section-title"><span></span>Timeline Pengerjaan Terbaru</h2>
       <section class="timeline">
         <table>
           <thead>
@@ -553,6 +800,7 @@
               <th>Minggu 1</th>
               <th>Minggu 2</th>
               <th>Minggu 3</th>
+              <th>Minggu 4</th>
               <th>Keterangan</th>
             </tr>
           </thead>
@@ -560,63 +808,107 @@
             <tr>
               <td>Studi literatur dan perumusan konsep</td>
               <td class="check">✓</td>
-              <td></td>
-              <td></td>
-              <td>Dasar teori, urgensi, dan konsep geodesign.</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td>
+                Dasar teori, urgensi, tujuan project, dan pendekatan geodesign.
+              </td>
             </tr>
             <tr>
-              <td>Pengumpulan dan standardisasi data</td>
+              <td>Pengumpulan data spasial</td>
               <td class="check">✓</td>
-              <td class="check">✓</td>
-              <td></td>
+              <td class="partial">◐</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
               <td>
-                Data DEMNAS, administrasi, jalan, fasilitas umum, dan kejadian
-                longsor.
+                Data DEM, administrasi, jalan, fasilitas umum, permukiman, dan
+                kejadian longsor.
+              </td>
+            </tr>
+            <tr>
+              <td>Preprocessing dan standardisasi data</td>
+              <td class="empty">-</td>
+              <td class="check">✓</td>
+              <td class="partial">◐</td>
+              <td class="empty">-</td>
+              <td>
+                Proyeksi, clipping, pembersihan atribut, dan penyesuaian format
+                layer.
               </td>
             </tr>
             <tr>
               <td>Pemodelan kerawanan longsor</td>
-              <td></td>
+              <td class="empty">-</td>
               <td class="check">✓</td>
-              <td></td>
-              <td>Reklasifikasi, pembobotan, dan overlay parameter.</td>
+              <td class="partial">◐</td>
+              <td class="empty">-</td>
+              <td>
+                Reklasifikasi, pembobotan, overlay parameter, dan klasifikasi
+                tingkat kerawanan.
+              </td>
             </tr>
             <tr>
               <td>Identifikasi elemen terdampak</td>
-              <td></td>
-              <td class="check">✓</td>
-              <td></td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td class="partial">◐</td>
+              <td class="empty">-</td>
               <td>
-                Overlay zona rawan dengan permukiman, fasilitas umum, dan jalan.
+                Overlay zona rawan dengan permukiman, fasilitas umum, dan
+                jaringan jalan.
               </td>
             </tr>
             <tr>
-              <td>Seleksi titik kumpul dan jalur evakuasi</td>
-              <td></td>
-              <td class="check">✓</td>
-              <td></td>
-              <td>Analisis kandidat lokasi aman dan rute evakuasi.</td>
-            </tr>
-            <tr>
-              <td>Perancangan database dan interface</td>
-              <td></td>
-              <td class="check">✓</td>
-              <td class="check">✓</td>
+              <td>Seleksi titik kumpul</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td class="partial">◐</td>
+              <td class="empty">-</td>
               <td>
-                Struktur layer, atribut, popup, legenda, dan tampilan WebGIS.
+                Pemilihan lokasi aman, mudah dijangkau, dan dekat dengan area
+                terdampak.
               </td>
             </tr>
             <tr>
-              <td>Integrasi WebGIS, uji fungsi, dan finalisasi</td>
-              <td></td>
-              <td></td>
+              <td>Analisis jalur evakuasi</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td class="partial">◐</td>
+              <td class="check">✓</td>
+              <td>Penentuan rute utama dan alternatif menuju titik kumpul.</td>
+            </tr>
+            <tr>
+              <td>Integrasi WebGIS dan uji fungsi</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td class="partial">◐</td>
               <td class="check">✓</td>
               <td>
-                Upload layer, pengujian tampilan, revisi, dan finalisasi output.
+                Input layer, popup, legenda, kontrol layer, uji tampilan, dan
+                revisi akhir.
+              </td>
+            </tr>
+            <tr>
+              <td>Penyusunan laporan dan finalisasi output</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td class="empty">-</td>
+              <td class="check">✓</td>
+              <td>
+                Pembahasan hasil, kesimpulan, lampiran peta, dan dokumentasi
+                WebGIS.
               </td>
             </tr>
           </tbody>
         </table>
+
+        <div class="note-box">
+          <strong>Keterangan:</strong> tanda ✓ menunjukkan tahap yang sudah
+          selesai, tanda ◐ menunjukkan tahap yang sedang berjalan, sedangkan
+          tanda - menunjukkan tahap yang belum menjadi fokus utama pada minggu
+          tersebut.
+        </div>
       </section>
 
       <h2 class="section-title"><span></span>Output yang Ditargetkan</h2>
